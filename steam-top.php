@@ -3,7 +3,7 @@
  * Plugin Name:       Steam Top & Discounts
  * Plugin URI:        https://nookbat.ru/
  * Description:       Official Steam Top-100 charts and current discounts for Russia and Kazakhstan with Steam Deck compatibility, gamepad support, Russian language badges, filters, and sorting.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Горшков Сергей Владимирович
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'STEAMTOP_VERSION', '0.1.0' );
+define( 'STEAMTOP_VERSION', '0.1.1' );
 define( 'STEAMTOP_FILE', __FILE__ );
 define( 'STEAMTOP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'STEAMTOP_URL', plugin_dir_url( __FILE__ ) );

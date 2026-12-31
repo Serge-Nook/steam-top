@@ -3,7 +3,7 @@ Tags: steam, games, discounts, steam deck, top 100
 Requires at least: 6.3
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,9 @@ Author: Горшков Сергей Владимирович — https://nookbat
 3. Optional: configure defaults and cache lifetime under Settings -> Steam Top.
 
 == Changelog ==
+
+= 0.1.1 =
+* Fixes: fallback metadata lookup for region-restricted Top-100 titles (e.g. Cyberpunk 2077 in RU), persistent object-cache transient invalidation, IME-safe search input, and BCP 47 locale normalization for alphabetical sorting.
 
 = 0.1.0 =
 * First release: official Steam Top-100, RU/KZ discounts, Steam Deck/gamepad/Russian badges, filters, sorting, REST API, and RU/EN/ZH localization.

@@ -1,0 +1,290 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Steam Top & Discounts 0.1.0\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Steam Top & Discounts"
+msgstr "Steam 榜单与折扣"
+
+msgid "Steam Top"
+msgstr "Steam Top"
+
+msgid "You do not have permission to perform this action."
+msgstr "您没有执行此操作的权限。"
+
+msgid "Steam API cache has been cleared."
+msgstr "Steam API 缓存已清除。"
+
+msgid "Default region"
+msgstr "默认地区"
+
+msgid "Used for prices and discounts by default (visitors can switch between Russia and Kazakhstan in the widget)."
+msgstr "默认用于价格和折扣（访客可在组件中切换俄罗斯和哈萨克斯坦）。"
+
+msgid "Default Top-100 chart"
+msgstr "默认前100榜单"
+
+msgid "Top-100 cache lifetime (minutes)"
+msgstr "前100榜单缓存时间（分钟）"
+
+msgid "Discounts cache lifetime (minutes)"
+msgstr "折扣缓存时间（分钟）"
+
+msgid "Games per page"
+msgstr "每页游戏数"
+
+msgid "Color theme"
+msgstr "颜色主题"
+
+msgid "Auto (system preference)"
+msgstr "自动（跟随系统）"
+
+msgid "Dark (Steam style)"
+msgstr "深色（Steam 风格）"
+
+msgid "Light"
+msgstr "浅色"
+
+msgid "Cache"
+msgstr "缓存"
+
+msgid "Clear Steam API cache"
+msgstr "清除 Steam API 缓存"
+
+msgid "Shortcodes"
+msgstr "简码"
+
+msgid "Shortcode"
+msgstr "简码"
+
+msgid "Description"
+msgstr "说明"
+
+msgid "Combined widget with Steam Top-100 and Discounts (RU / KZ) tabs."
+msgstr "包含 Steam 前100 和 折扣（RU / KZ）标签页的组合组件。"
+
+msgid "Official Steam Top-100 games only."
+msgstr "仅显示官方 Steam 前100榜单。"
+
+msgid "Current discounted games in Russia and Kazakhstan only."
+msgstr "仅显示俄罗斯和哈萨克斯坦当前折扣游戏。"
+
+msgid "Attributes: view, region (RU/KZ), chart (concurrent/most_played), limit, per_page, deck_only, gamepad_only, russian_only, sort, theme."
+msgstr "属性：view、region (RU/KZ)、chart (concurrent/most_played)、limit、per_page、deck_only、gamepad_only、russian_only、sort、theme。"
+
+msgid "About"
+msgstr "关于"
+
+msgid "Steam Top & Discounts v%1$s — Author: %2$s (%3$s)."
+msgstr "Steam 榜单与折扣 v%1$s — 作者：%2$s (%3$s)。"
+
+msgid "Steam Charts returned an empty list."
+msgstr "Steam 榜单返回了空列表。"
+
+msgid "Failed to contact Steam API: %s"
+msgstr "无法连接 Steam API：%s"
+
+msgid "Steam API returned HTTP %d."
+msgstr "Steam API 返回 HTTP %d。"
+
+msgid "Steam API returned invalid JSON."
+msgstr "Steam API 返回了无效的 JSON。"
+
+msgid "Russia (RUB)"
+msgstr "俄罗斯 (₽)"
+
+msgid "Kazakhstan (KZT)"
+msgstr "哈萨克斯坦 (₸)"
+
+msgid "Most Played Now (Live Top 100)"
+msgstr "当前在线前100"
+
+msgid "Weekly Top 100 Most Played"
+msgstr "本周热门前100"
+
+msgid "Loading Steam games..."
+msgstr "正在加载 Steam 游戏..."
+
+msgid "Please enable JavaScript to view Steam Top-100 and discounts."
+msgstr "请启用 JavaScript 以查看 Steam 前100榜单和折扣。"
+
+msgid "Steam Top 100"
+msgstr "Steam 前100"
+
+msgid "Discounts"
+msgstr "折扣特惠"
+
+msgid "Playing Now"
+msgstr "当前在线"
+
+msgid "Weekly Top 100"
+msgstr "本周前100"
+
+msgid "Steam Deck: All"
+msgstr "Steam Deck：全部"
+
+msgid "Steam Deck Compatible"
+msgstr "兼容 Steam Deck"
+
+msgid "Steam Deck Verified"
+msgstr "Steam Deck 已验证"
+
+msgid "Gamepad support"
+msgstr "支持手柄"
+
+msgid "Russian language"
+msgstr "支持俄语"
+
+msgid "Search games..."
+msgstr "搜索游戏..."
+
+msgid "Sort:"
+msgstr "排序："
+
+msgid "By rank / popularity"
+msgstr "按热门程度"
+
+msgid "Biggest discount first"
+msgstr "折扣从高到低"
+
+msgid "Smallest discount first"
+msgstr "折扣从低到高"
+
+msgid "Price: low to high"
+msgstr "价格从低到高"
+
+msgid "Price: high to low"
+msgstr "价格从高到低"
+
+msgid "Release date: newest"
+msgstr "发行日期：最新"
+
+msgid "Release date: oldest"
+msgstr "发行日期：最早"
+
+msgid "Best reviews first"
+msgstr "好评率从高到低"
+
+msgid "Name: A–Z"
+msgstr "名称：A–Z"
+
+msgid "Steam Deck: Verified"
+msgstr "Steam Deck：通过验证"
+
+msgid "Steam Deck: Playable"
+msgstr "Steam Deck：可玩"
+
+msgid "Steam Deck: Unsupported"
+msgstr "Steam Deck：不支持"
+
+msgid "Steam Deck: Unknown"
+msgstr "Steam Deck：未知"
+
+msgid "Verified"
+msgstr "通过验证"
+
+msgid "Playable"
+msgstr "可玩"
+
+msgid "Unsupported"
+msgstr "不支持"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "Full controller support"
+msgstr "完全支持控制器"
+
+msgid "Partial controller support"
+msgstr "部分支持控制器"
+
+msgid "No controller support"
+msgstr "不支持控制器"
+
+msgid "Gamepad"
+msgstr "手柄"
+
+msgid "Partial"
+msgstr "部分支持"
+
+msgid "No gamepad"
+msgstr "无手柄"
+
+msgid "Russian: interface + voice"
+msgstr "俄语：界面+语音"
+
+msgid "Russian: interface + subtitles"
+msgstr "俄语：界面+字幕"
+
+msgid "Russian: interface"
+msgstr "俄语：界面"
+
+msgid "No Russian language"
+msgstr "不支持俄语"
+
+msgid "RU"
+msgstr "俄语"
+
+msgid "RU (voice)"
+msgstr "俄语(语音)"
+
+msgid "RU (sub)"
+msgstr "俄语(字幕)"
+
+msgid "No RU"
+msgstr "无俄语"
+
+msgid "Open in Steam"
+msgstr "前往 Steam"
+
+msgid "Free"
+msgstr "免费"
+
+msgid "Unavailable in region"
+msgstr "该地区不可用"
+
+msgid "in-game"
+msgstr "在线"
+
+msgid "peak"
+msgstr "峰值"
+
+msgid "Release:"
+msgstr "发行："
+
+msgid "positive"
+msgstr "好评"
+
+msgid "Shown:"
+msgstr "已显示："
+
+msgid "of"
+msgstr "/"
+
+msgid "Show more"
+msgstr "显示更多"
+
+msgid "Reset filters"
+msgstr "重置筛选"
+
+msgid "No games match the selected filters."
+msgstr "没有符合筛选条件的游戏。"
+
+msgid "Loading data from Steam..."
+msgstr "正在从 Steam 加载数据..."
+
+msgid "Could not load data from Steam API. Please try again later."
+msgstr "无法从 Steam API 加载数据，请稍后重试。"
+
+msgid "Retry"
+msgstr "重试"
+
+msgid "Showing cached data while Steam API is temporarily unavailable."
+msgstr "Steam API 暂时不可用，当前显示缓存数据。"
+

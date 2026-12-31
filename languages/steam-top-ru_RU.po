@@ -1,0 +1,290 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Steam Top & Discounts 0.1.0\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Steam Top & Discounts"
+msgstr "Steam Топ-100 и Скидки"
+
+msgid "Steam Top"
+msgstr "Steam Top"
+
+msgid "You do not have permission to perform this action."
+msgstr "У вас нет прав для выполнения этого действия."
+
+msgid "Steam API cache has been cleared."
+msgstr "Кэш Steam API очищен."
+
+msgid "Default region"
+msgstr "Регион по умолчанию"
+
+msgid "Used for prices and discounts by default (visitors can switch between Russia and Kazakhstan in the widget)."
+msgstr "Используется по умолчанию для цен и скидок (посетители могут переключать Россию и Казахстан прямо в виджете)."
+
+msgid "Default Top-100 chart"
+msgstr "Рейтинг Топ-100 по умолчанию"
+
+msgid "Top-100 cache lifetime (minutes)"
+msgstr "Время кэширования Топ-100 (минуты)"
+
+msgid "Discounts cache lifetime (minutes)"
+msgstr "Время кэширования скидок (минуты)"
+
+msgid "Games per page"
+msgstr "Игр на странице"
+
+msgid "Color theme"
+msgstr "Цветовая тема"
+
+msgid "Auto (system preference)"
+msgstr "Авто (по теме системы)"
+
+msgid "Dark (Steam style)"
+msgstr "Тёмная (стиль Steam)"
+
+msgid "Light"
+msgstr "Светлая"
+
+msgid "Cache"
+msgstr "Кэш"
+
+msgid "Clear Steam API cache"
+msgstr "Очистить кэш Steam API"
+
+msgid "Shortcodes"
+msgstr "Шорткоды"
+
+msgid "Shortcode"
+msgstr "Шорткод"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Combined widget with Steam Top-100 and Discounts (RU / KZ) tabs."
+msgstr "Объединённый виджет с вкладками Топ-100 Steam и Скидки (RU / KZ)."
+
+msgid "Official Steam Top-100 games only."
+msgstr "Только официальный рейтинг Топ-100 Steam."
+
+msgid "Current discounted games in Russia and Kazakhstan only."
+msgstr "Только текущие скидки в России и Казахстане."
+
+msgid "Attributes: view, region (RU/KZ), chart (concurrent/most_played), limit, per_page, deck_only, gamepad_only, russian_only, sort, theme."
+msgstr "Атрибуты: view, region (RU/KZ), chart (concurrent/most_played), limit, per_page, deck_only, gamepad_only, russian_only, sort, theme."
+
+msgid "About"
+msgstr "О плагине"
+
+msgid "Steam Top & Discounts v%1$s — Author: %2$s (%3$s)."
+msgstr "Steam Топ-100 и Скидки v%1$s — Автор: %2$s (%3$s)."
+
+msgid "Steam Charts returned an empty list."
+msgstr "Steam Charts вернул пустой список."
+
+msgid "Failed to contact Steam API: %s"
+msgstr "Не удалось связаться со Steam API: %s"
+
+msgid "Steam API returned HTTP %d."
+msgstr "Steam API вернул HTTP %d."
+
+msgid "Steam API returned invalid JSON."
+msgstr "Steam API вернул некорректный JSON."
+
+msgid "Russia (RUB)"
+msgstr "Россия (₽)"
+
+msgid "Kazakhstan (KZT)"
+msgstr "Казахстан (₸)"
+
+msgid "Most Played Now (Live Top 100)"
+msgstr "Сейчас играют (Топ-100)"
+
+msgid "Weekly Top 100 Most Played"
+msgstr "Топ-100 за неделю"
+
+msgid "Loading Steam games..."
+msgstr "Загрузка игр Steam..."
+
+msgid "Please enable JavaScript to view Steam Top-100 and discounts."
+msgstr "Включите JavaScript для просмотра Топ-100 и скидок Steam."
+
+msgid "Steam Top 100"
+msgstr "Топ-100 Steam"
+
+msgid "Discounts"
+msgstr "Скидки"
+
+msgid "Playing Now"
+msgstr "Сейчас играют"
+
+msgid "Weekly Top 100"
+msgstr "Топ-100 за неделю"
+
+msgid "Steam Deck: All"
+msgstr "Steam Deck: все"
+
+msgid "Steam Deck Compatible"
+msgstr "Совместимы со Steam Deck"
+
+msgid "Steam Deck Verified"
+msgstr "Steam Deck: Проверено"
+
+msgid "Gamepad support"
+msgstr "Поддержка геймпада"
+
+msgid "Russian language"
+msgstr "Русский язык"
+
+msgid "Search games..."
+msgstr "Поиск игр..."
+
+msgid "Sort:"
+msgstr "Сортировка:"
+
+msgid "By rank / popularity"
+msgstr "По популярности"
+
+msgid "Biggest discount first"
+msgstr "Сначала наибольшая скидка"
+
+msgid "Smallest discount first"
+msgstr "Сначала наименьшая скидка"
+
+msgid "Price: low to high"
+msgstr "Цена: сначала дешевле"
+
+msgid "Price: high to low"
+msgstr "Цена: сначала дороже"
+
+msgid "Release date: newest"
+msgstr "Дата выхода: сначала новые"
+
+msgid "Release date: oldest"
+msgstr "Дата выхода: сначала старые"
+
+msgid "Best reviews first"
+msgstr "Сначала лучшие отзывы"
+
+msgid "Name: A–Z"
+msgstr "Название: А–Я / A–Z"
+
+msgid "Steam Deck: Verified"
+msgstr "Steam Deck: Проверено"
+
+msgid "Steam Deck: Playable"
+msgstr "Steam Deck: Можно играть"
+
+msgid "Steam Deck: Unsupported"
+msgstr "Steam Deck: Не поддерживается"
+
+msgid "Steam Deck: Unknown"
+msgstr "Steam Deck: Неизвестно"
+
+msgid "Verified"
+msgstr "Проверено"
+
+msgid "Playable"
+msgstr "Можно играть"
+
+msgid "Unsupported"
+msgstr "Не подд."
+
+msgid "Unknown"
+msgstr "Неизвестно"
+
+msgid "Full controller support"
+msgstr "Полная поддержка геймпада"
+
+msgid "Partial controller support"
+msgstr "Частичная поддержка геймпада"
+
+msgid "No controller support"
+msgstr "Без поддержки геймпада"
+
+msgid "Gamepad"
+msgstr "Геймпад"
+
+msgid "Partial"
+msgstr "Частично"
+
+msgid "No gamepad"
+msgstr "Нет геймпада"
+
+msgid "Russian: interface + voice"
+msgstr "Русский: интерфейс + озвучка"
+
+msgid "Russian: interface + subtitles"
+msgstr "Русский: интерфейс + субтитры"
+
+msgid "Russian: interface"
+msgstr "Русский: интерфейс"
+
+msgid "No Russian language"
+msgstr "Нет русского языка"
+
+msgid "RU"
+msgstr "RU"
+
+msgid "RU (voice)"
+msgstr "RU (озвучка)"
+
+msgid "RU (sub)"
+msgstr "RU (субт.)"
+
+msgid "No RU"
+msgstr "Нет RU"
+
+msgid "Open in Steam"
+msgstr "В Steam"
+
+msgid "Free"
+msgstr "Бесплатно"
+
+msgid "Unavailable in region"
+msgstr "Недоступно в регионе"
+
+msgid "in-game"
+msgstr "в игре"
+
+msgid "peak"
+msgstr "пик"
+
+msgid "Release:"
+msgstr "Выход:"
+
+msgid "positive"
+msgstr "полож."
+
+msgid "Shown:"
+msgstr "Показано:"
+
+msgid "of"
+msgstr "из"
+
+msgid "Show more"
+msgstr "Показать ещё"
+
+msgid "Reset filters"
+msgstr "Сбросить фильтры"
+
+msgid "No games match the selected filters."
+msgstr "По выбранным фильтрам игры не найдены."
+
+msgid "Loading data from Steam..."
+msgstr "Загрузка данных из Steam..."
+
+msgid "Could not load data from Steam API. Please try again later."
+msgstr "Не удалось загрузить данные из Steam API. Попробуйте позже."
+
+msgid "Retry"
+msgstr "Повторить"
+
+msgid "Showing cached data while Steam API is temporarily unavailable."
+msgstr "Показаны кэшированные данные: Steam API временно недоступен."
+

@@ -1,0 +1,556 @@
+/* Steam Top & Discounts — Frontend Styles */
+
+.steamtop-app {
+	--st-bg: #1b2838;
+	--st-surface: #223447;
+	--st-surface-hover: #2a4058;
+	--st-border: rgba(255, 255, 255, 0.1);
+	--st-text: #e5eef5;
+	--st-muted: #93adc2;
+	--st-accent: #66c0f4;
+	--st-accent-bg: rgba(102, 192, 244, 0.16);
+	--st-accent-text: #ffffff;
+	--st-discount-bg: #4c6b22;
+	--st-discount-text: #beee11;
+	--st-verified: #59bf40;
+	--st-playable: #f0b429;
+	--st-unsupported: #e05d5d;
+	--st-unknown: #7c8d9e;
+	--st-input-bg: #16202d;
+	--st-radius: 10px;
+	--st-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+	color: var(--st-text);
+	background: var(--st-bg);
+	border-radius: 14px;
+	padding: 20px;
+	box-sizing: border-box;
+	line-height: 1.45;
+}
+
+.steamtop-app *,
+.steamtop-app *::before,
+.steamtop-app *::after {
+	box-sizing: border-box;
+}
+
+.steamtop-app.steamtop-theme-light {
+	--st-bg: #f4f7fa;
+	--st-surface: #ffffff;
+	--st-surface-hover: #f0f5fa;
+	--st-border: rgba(15, 23, 42, 0.12);
+	--st-text: #16202d;
+	--st-muted: #526377;
+	--st-accent: #1a73b8;
+	--st-accent-bg: rgba(26, 115, 184, 0.12);
+	--st-accent-text: #ffffff;
+	--st-discount-bg: #3b6e12;
+	--st-discount-text: #eaff96;
+	--st-input-bg: #ffffff;
+	--st-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+}
+
+@media (prefers-color-scheme: light) {
+	.steamtop-app.steamtop-theme-auto {
+		--st-bg: #f4f7fa;
+		--st-surface: #ffffff;
+		--st-surface-hover: #f0f5fa;
+		--st-border: rgba(15, 23, 42, 0.12);
+		--st-text: #16202d;
+		--st-muted: #526377;
+		--st-accent: #1a73b8;
+		--st-accent-bg: rgba(26, 115, 184, 0.12);
+		--st-accent-text: #ffffff;
+		--st-discount-bg: #3b6e12;
+		--st-discount-text: #eaff96;
+		--st-input-bg: #ffffff;
+		--st-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+	}
+}
+
+/* Header: Tabs & Region/Chart Switchers */
+.steamtop-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 16px;
+	padding-bottom: 14px;
+	border-bottom: 1px solid var(--st-border);
+}
+
+.steamtop-tabs,
+.steamtop-switchers {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.steamtop-tab-btn,
+.steamtop-seg-btn {
+	appearance: none;
+	border: 1px solid var(--st-border);
+	background: var(--st-surface);
+	color: var(--st-text);
+	padding: 8px 15px;
+	border-radius: 8px;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.steamtop-tab-btn:hover,
+.steamtop-seg-btn:hover {
+	background: var(--st-surface-hover);
+	border-color: var(--st-accent);
+}
+
+.steamtop-tab-btn.is-active,
+.steamtop-seg-btn.is-active {
+	background: var(--st-accent);
+	border-color: var(--st-accent);
+	color: #0e1722;
+}
+
+.steamtop-theme-light .steamtop-tab-btn.is-active,
+.steamtop-theme-light .steamtop-seg-btn.is-active {
+	color: #ffffff;
+}
+
+@media (prefers-color-scheme: light) {
+	.steamtop-theme-auto .steamtop-tab-btn.is-active,
+	.steamtop-theme-auto .steamtop-seg-btn.is-active {
+		color: #ffffff;
+	}
+}
+
+.steamtop-segmented {
+	display: inline-flex;
+	background: var(--st-input-bg);
+	border: 1px solid var(--st-border);
+	border-radius: 8px;
+	padding: 2px;
+	gap: 2px;
+}
+
+.steamtop-segmented .steamtop-seg-btn {
+	border: none;
+	background: transparent;
+	padding: 6px 12px;
+	font-size: 13px;
+	border-radius: 6px;
+}
+
+/* Controls & Filters Toolbar */
+.steamtop-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 14px;
+}
+
+.steamtop-search {
+	flex: 1 1 200px;
+	min-width: 180px;
+	background: var(--st-input-bg);
+	color: var(--st-text);
+	border: 1px solid var(--st-border);
+	border-radius: 8px;
+	padding: 8px 12px;
+	font-size: 14px;
+	outline: none;
+}
+
+.steamtop-search:focus,
+.steamtop-select:focus {
+	border-color: var(--st-accent);
+}
+
+.steamtop-select {
+	background: var(--st-input-bg);
+	color: var(--st-text);
+	border: 1px solid var(--st-border);
+	border-radius: 8px;
+	padding: 8px 12px;
+	font-size: 13px;
+	cursor: pointer;
+	outline: none;
+}
+
+.steamtop-filter-chip {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background: var(--st-surface);
+	color: var(--st-text);
+	border: 1px solid var(--st-border);
+	border-radius: 999px;
+	padding: 7px 13px;
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.steamtop-filter-chip:hover {
+	border-color: var(--st-accent);
+}
+
+.steamtop-filter-chip.is-active {
+	background: var(--st-accent-bg);
+	border-color: var(--st-accent);
+	color: var(--st-accent);
+}
+
+.steamtop-filter-chip svg {
+	width: 15px;
+	height: 15px;
+	flex-shrink: 0;
+}
+
+/* Status bar */
+.steamtop-meta-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 14px;
+	font-size: 13px;
+	color: var(--st-muted);
+}
+
+.steamtop-reset-btn {
+	appearance: none;
+	background: transparent;
+	border: none;
+	color: var(--st-accent);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	padding: 2px 4px;
+	text-decoration: underline;
+}
+
+.steamtop-notice {
+	background: rgba(240, 180, 41, 0.15);
+	border: 1px solid rgba(240, 180, 41, 0.45);
+	color: var(--st-text);
+	padding: 10px 14px;
+	border-radius: 8px;
+	font-size: 13px;
+	margin-bottom: 14px;
+}
+
+/* Game Grid */
+.steamtop-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+	gap: 16px;
+}
+
+.steamtop-card {
+	display: flex;
+	flex-direction: column;
+	background: var(--st-surface);
+	border: 1px solid var(--st-border);
+	border-radius: var(--st-radius);
+	overflow: hidden;
+	box-shadow: var(--st-shadow);
+	transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.steamtop-card:hover {
+	transform: translateY(-2px);
+	border-color: var(--st-accent);
+}
+
+.steamtop-thumb-link {
+	position: relative;
+	display: block;
+	aspect-ratio: 460 / 215;
+	background: #0e1621;
+	overflow: hidden;
+	text-decoration: none;
+}
+
+.steamtop-thumb-link img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.steamtop-rank-badge {
+	position: absolute;
+	top: 8px;
+	left: 8px;
+	background: rgba(14, 22, 33, 0.88);
+	color: #ffffff;
+	font-size: 12px;
+	font-weight: 700;
+	padding: 3px 8px;
+	border-radius: 6px;
+	border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.steamtop-discount-pill {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	background: var(--st-discount-bg);
+	color: var(--st-discount-text);
+	font-size: 13px;
+	font-weight: 800;
+	padding: 3px 8px;
+	border-radius: 6px;
+}
+
+.steamtop-card-body {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	padding: 12px 14px 14px;
+	gap: 10px;
+}
+
+.steamtop-title {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.steamtop-title a {
+	color: var(--st-text);
+	text-decoration: none;
+}
+
+.steamtop-title a:hover {
+	color: var(--st-accent);
+	text-decoration: underline;
+}
+
+.steamtop-stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	font-size: 12px;
+	color: var(--st-muted);
+}
+
+.steamtop-stat-positive {
+	color: var(--st-verified);
+	font-weight: 600;
+}
+
+/* Feature Badges (Steam Deck, Gamepad, Russian) */
+.steamtop-badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.steamtop-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	font-size: 11.5px;
+	font-weight: 600;
+	padding: 3px 8px;
+	border-radius: 6px;
+	border: 1px solid var(--st-border);
+	background: rgba(255, 255, 255, 0.04);
+	color: var(--st-text);
+	line-height: 1.2;
+}
+
+.steamtop-badge svg {
+	width: 14px;
+	height: 14px;
+	flex-shrink: 0;
+}
+
+.steamtop-badge.is-deck-verified {
+	border-color: rgba(89, 191, 64, 0.55);
+	background: rgba(89, 191, 64, 0.14);
+	color: var(--st-verified);
+}
+
+.steamtop-badge.is-deck-playable {
+	border-color: rgba(240, 180, 41, 0.55);
+	background: rgba(240, 180, 41, 0.14);
+	color: var(--st-playable);
+}
+
+.steamtop-badge.is-deck-unsupported {
+	border-color: rgba(224, 93, 93, 0.45);
+	background: rgba(224, 93, 93, 0.1);
+	color: var(--st-unsupported);
+}
+
+.steamtop-badge.is-deck-unknown,
+.steamtop-badge.is-muted {
+	opacity: 0.65;
+	color: var(--st-muted);
+}
+
+.steamtop-badge.is-gamepad-full {
+	border-color: rgba(102, 192, 244, 0.5);
+	background: rgba(102, 192, 244, 0.14);
+	color: var(--st-accent);
+}
+
+.steamtop-badge.is-gamepad-partial {
+	border-color: rgba(240, 180, 41, 0.45);
+	background: rgba(240, 180, 41, 0.12);
+	color: var(--st-playable);
+}
+
+.steamtop-badge.is-ru-yes {
+	border-color: rgba(89, 191, 64, 0.45);
+	background: rgba(89, 191, 64, 0.12);
+	color: var(--st-verified);
+}
+
+/* Card Footer: Price + Open in Steam */
+.steamtop-card-footer {
+	margin-top: auto;
+	padding-top: 10px;
+	border-top: 1px solid var(--st-border);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.steamtop-price-box {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.2;
+}
+
+.steamtop-price-original {
+	font-size: 11.5px;
+	color: var(--st-muted);
+	text-decoration: line-through;
+}
+
+.steamtop-price-final {
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--st-text);
+}
+
+.steamtop-price-free {
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--st-verified);
+}
+
+.steamtop-price-na {
+	font-size: 12px;
+	color: var(--st-muted);
+}
+
+.steamtop-steam-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	background: var(--st-accent);
+	color: #0e1722 !important;
+	text-decoration: none !important;
+	font-size: 12.5px;
+	font-weight: 700;
+	padding: 7px 11px;
+	border-radius: 7px;
+	white-space: nowrap;
+	transition: opacity 0.15s ease;
+}
+
+.steamtop-theme-light .steamtop-steam-link {
+	color: #ffffff !important;
+}
+
+@media (prefers-color-scheme: light) {
+	.steamtop-theme-auto .steamtop-steam-link {
+		color: #ffffff !important;
+	}
+}
+
+.steamtop-steam-link:hover {
+	opacity: 0.88;
+}
+
+/* Loading, Empty, Error & Load More */
+.steamtop-loading-init,
+.steamtop-state-box {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	padding: 36px 16px;
+	text-align: center;
+	color: var(--st-muted);
+}
+
+.steamtop-spinner {
+	width: 28px;
+	height: 28px;
+	border: 3px solid var(--st-border);
+	border-top-color: var(--st-accent);
+	border-radius: 50%;
+	animation: steamtop-spin 0.8s linear infinite;
+}
+
+@keyframes steamtop-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.steamtop-more-wrap {
+	display: flex;
+	justify-content: center;
+	margin-top: 18px;
+}
+
+.steamtop-btn-primary {
+	appearance: none;
+	border: 1px solid var(--st-accent);
+	background: var(--st-accent-bg);
+	color: var(--st-accent);
+	font-size: 14px;
+	font-weight: 600;
+	padding: 9px 22px;
+	border-radius: 8px;
+	cursor: pointer;
+	transition: background 0.15s ease;
+}
+
+.steamtop-btn-primary:hover {
+	background: var(--st-accent);
+	color: #0e1722;
+}
+
+@media (max-width: 640px) {
+	.steamtop-app {
+		padding: 14px;
+	}
+
+	.steamtop-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.steamtop-header {
+		flex-direction: column;
+		align-items: stretch;
+	}
+}

@@ -140,26 +140,55 @@ class SteamTop_API {
 	}
 
 	/**
-	 * Clears all plugin transients.
+	 * Clears all plugin transients (both object-cached and database-stored).
 	 *
-	 * @return int Number of deleted transient rows.
+	 * @return int Number of deleted transient entries.
 	 */
 	public static function clear_cache() {
+		$deleted = 0;
+		$charts  = array_keys( SteamTop_Settings::allowed_charts() );
+		$regions = array( 'ru', 'kz' );
+		$langs   = array( 'russian', 'english', 'schinese' );
+
+		foreach ( $regions as $region ) {
+			foreach ( $langs as $lang ) {
+				foreach ( $charts as $chart ) {
+					$key = self::CACHE_PREFIX . 'top_' . $chart . '_' . $region . '_' . $lang;
+					if ( delete_transient( $key ) ) {
+						++$deleted;
+					}
+					if ( delete_transient( $key . '_stale' ) ) {
+						++$deleted;
+					}
+				}
+
+				$disc_key = self::CACHE_PREFIX . 'disc_' . $region . '_' . $lang;
+				if ( delete_transient( $disc_key ) ) {
+					++$deleted;
+				}
+				if ( delete_transient( $disc_key . '_stale' ) ) {
+					++$deleted;
+				}
+			}
+		}
+
 		global $wpdb;
 
-		$like_transient = $wpdb->esc_like( '_transient_' . self::CACHE_PREFIX ) . '%';
-		$like_timeout   = $wpdb->esc_like( '_transient_timeout_' . self::CACHE_PREFIX ) . '%';
+		if ( isset( $wpdb ) ) {
+			$like_transient = $wpdb->esc_like( '_transient_' . self::CACHE_PREFIX ) . '%';
+			$like_timeout   = $wpdb->esc_like( '_transient_timeout_' . self::CACHE_PREFIX ) . '%';
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Bulk cleanup of plugin transients.
-		$deleted = $wpdb->query(
-			$wpdb->prepare(
-				"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
-				$like_transient,
-				$like_timeout
-			)
-		);
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Fallback cleanup for any remaining DB transients.
+			$deleted += (int) $wpdb->query(
+				$wpdb->prepare(
+					"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+					$like_transient,
+					$like_timeout
+				)
+			);
+		}
 
-		return (int) $deleted;
+		return $deleted;
 	}
 
 	/**

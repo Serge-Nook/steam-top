@@ -4,7 +4,43 @@
 	var cfg = window.steamTopConfig || {};
 	var i18n = cfg.i18n || {};
 	var restUrl = cfg.restUrl || '/wp-json/steam-top/v1/';
-	var locale = (cfg.locale || 'ru_RU').replace('_', '-');
+	function normalizeLocale(raw) {
+		var parts = String(raw || 'ru_RU').trim().split(/[_-]+/).filter(Boolean);
+		var candidates = [];
+		if (parts.length >= 2) {
+			candidates.push(parts[0] + '-' + parts[1]);
+		}
+		if (parts.length >= 1) {
+			candidates.push(parts[0]);
+		}
+		candidates.push('en');
+
+		for (var i = 0; i < candidates.length; i++) {
+			try {
+				if (window.Intl && typeof window.Intl.getCanonicalLocales === 'function') {
+					var canonical = window.Intl.getCanonicalLocales(candidates[i]);
+					if (canonical && canonical.length) {
+						return canonical[0];
+					}
+				} else {
+					return candidates[i];
+				}
+			} catch (e) {
+				// Try next fallback candidate.
+			}
+		}
+		return 'en';
+	}
+
+	var locale = normalizeLocale(cfg.locale || 'ru_RU');
+
+	function compareNames(a, b) {
+		try {
+			return String(a || '').localeCompare(String(b || ''), locale);
+		} catch (e) {
+			return String(a || '').localeCompare(String(b || ''));
+		}
+	}
 
 	function t(key, fallback) {
 		return Object.prototype.hasOwnProperty.call(i18n, key) ? i18n[key] : (fallback || key);
@@ -235,7 +271,7 @@
 					case 'rating_desc':
 						return (Number(b.review_percent) || 0) - (Number(a.review_percent) || 0) || (Number(b.review_count) || 0) - (Number(a.review_count) || 0);
 					case 'name_asc':
-						return String(a.name || '').localeCompare(String(b.name || ''), locale);
+						return compareNames(a.name, b.name);
 					default:
 						return 0;
 				}

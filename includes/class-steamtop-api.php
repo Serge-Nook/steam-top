@@ -215,10 +215,18 @@ class SteamTop_API {
 			return $store_map;
 		}
 
-		// Fallback for region-hidden titles in Top-100 so cards still show metadata.
+		// Fallback for region-restricted or incomplete titles in Top-100 so cards keep Deck/gamepad/language metadata.
 		$missing = array();
 		foreach ( $appids as $appid ) {
-			if ( empty( $store_map[ $appid ]['name'] ) ) {
+			$item = isset( $store_map[ $appid ] ) ? $store_map[ $appid ] : null;
+			if (
+				! is_array( $item ) ||
+				empty( $item['name'] ) ||
+				empty( $item['visible'] ) ||
+				! empty( $item['unvailable_for_country_restriction'] ) ||
+				( isset( $item['success'] ) && 1 !== (int) $item['success'] ) ||
+				! isset( $item['platforms'] )
+			) {
 				$missing[] = $appid;
 			}
 		}
@@ -227,7 +235,7 @@ class SteamTop_API {
 			$fallback_map    = self::fetch_store_items_map( $missing, $fallback_region, $lang );
 			if ( ! is_wp_error( $fallback_map ) ) {
 				foreach ( $fallback_map as $appid => $item ) {
-					if ( ! empty( $item['name'] ) ) {
+					if ( ! empty( $item['name'] ) && isset( $item['platforms'] ) ) {
 						$item['steamtop_region_unavailable'] = true;
 						$store_map[ $appid ]                 = $item;
 					}

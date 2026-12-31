@@ -398,34 +398,20 @@
 			return state.deckFilter !== 'all' || state.gamepadOnly || state.russianOnly || state.search.trim() !== '' || state.sort !== 'default';
 		}
 
-		function render() {
-			var filtered = getFilteredSortedGames();
-			var visible = filtered.slice(0, state.shown);
+		var shellReady = false;
+		var isComposing = false;
+		var headerEl = null;
+		var resultsEl = null;
+		var searchInputEl = null;
+		var deckSelectEl = null;
+		var sortSelectEl = null;
+		var gamepadBtnEl = null;
+		var russianBtnEl = null;
 
-			var tabsHtml = '';
-			if (state.view === 'all') {
-				tabsHtml =
-					'<div class="steamtop-tabs" role="tablist">' +
-						'<button type="button" role="tab" class="steamtop-tab-btn ' + (state.activeTab === 'top' ? 'is-active' : '') + '" data-action="tab" data-value="top" aria-selected="' + (state.activeTab === 'top' ? 'true' : 'false') + '">' + escHtml(t('tabTop')) + '</button>' +
-						'<button type="button" role="tab" class="steamtop-tab-btn ' + (state.activeTab === 'discounts' ? 'is-active' : '') + '" data-action="tab" data-value="discounts" aria-selected="' + (state.activeTab === 'discounts' ? 'true' : 'false') + '">' + escHtml(t('tabDiscounts')) + '</button>' +
-					'</div>';
+		function ensureShell() {
+			if (shellReady) {
+				return;
 			}
-
-			var chartSwitchHtml = '';
-			if (state.activeTab === 'top') {
-				chartSwitchHtml =
-					'<div class="steamtop-segmented">' +
-						'<button type="button" class="steamtop-seg-btn ' + (state.chart === 'concurrent' ? 'is-active' : '') + '" data-action="chart" data-value="concurrent">' + escHtml(t('chartConcurrent')) + '</button>' +
-						'<button type="button" class="steamtop-seg-btn ' + (state.chart === 'most_played' ? 'is-active' : '') + '" data-action="chart" data-value="most_played">' + escHtml(t('chartMostPlayed')) + '</button>' +
-					'</div>';
-			}
-
-			var regionSwitchHtml =
-				'<div class="steamtop-segmented">' +
-					'<button type="button" class="steamtop-seg-btn ' + (state.region === 'RU' ? 'is-active' : '') + '" data-action="region" data-value="RU">' + escHtml(t('regionRU')) + '</button>' +
-					'<button type="button" class="steamtop-seg-btn ' + (state.region === 'KZ' ? 'is-active' : '') + '" data-action="region" data-value="KZ">' + escHtml(t('regionKZ')) + '</button>' +
-				'</div>';
-
 			var sortOptions = [
 				['default', t('sortDefault')],
 				['discount_desc', t('sortDiscountDesc')],
@@ -437,7 +423,7 @@
 				['rating_desc', t('sortRatingDesc')],
 				['name_asc', t('sortNameAsc')]
 			].map(function (opt) {
-				return '<option value="' + escHtml(opt[0]) + '"' + (state.sort === opt[0] ? ' selected' : '') + '>' + escHtml(opt[1]) + '</option>';
+				return '<option value="' + escHtml(opt[0]) + '">' + escHtml(opt[1]) + '</option>';
 			}).join('');
 
 			var deckOptions = [
@@ -445,8 +431,38 @@
 				['compatible', t('filterDeckCompat')],
 				['verified', t('filterDeckVerified')]
 			].map(function (opt) {
-				return '<option value="' + escHtml(opt[0]) + '"' + (state.deckFilter === opt[0] ? ' selected' : '') + '>' + escHtml(opt[1]) + '</option>';
+				return '<option value="' + escHtml(opt[0]) + '">' + escHtml(opt[1]) + '</option>';
 			}).join('');
+
+			root.innerHTML =
+				'<div class="steamtop-header"></div>' +
+				'<div class="steamtop-toolbar">' +
+					'<input type="search" class="steamtop-search" placeholder="' + escHtml(t('searchPlaceholder')) + '" aria-label="' + escHtml(t('searchPlaceholder')) + '" />' +
+					'<select class="steamtop-select" data-action="deck" aria-label="Steam Deck">' + deckOptions + '</select>' +
+					'<button type="button" class="steamtop-filter-chip" data-action="gamepad" aria-pressed="false">' +
+						svgGamepad() + '<span>' + escHtml(t('filterGamepad')) + '</span>' +
+					'</button>' +
+					'<button type="button" class="steamtop-filter-chip" data-action="russian" aria-pressed="false">' +
+						svgGlobe() + '<span>' + escHtml(t('filterRussian')) + '</span>' +
+					'</button>' +
+					'<select class="steamtop-select" data-action="sort" aria-label="' + escHtml(t('sortLabel')) + '">' + sortOptions + '</select>' +
+				'</div>' +
+				'<div class="steamtop-results"></div>';
+
+			headerEl = root.querySelector('.steamtop-header');
+			resultsEl = root.querySelector('.steamtop-results');
+			searchInputEl = root.querySelector('.steamtop-search');
+			deckSelectEl = root.querySelector('[data-action="deck"]');
+			sortSelectEl = root.querySelector('[data-action="sort"]');
+			gamepadBtnEl = root.querySelector('[data-action="gamepad"]');
+			russianBtnEl = root.querySelector('[data-action="russian"]');
+			shellReady = true;
+		}
+
+		function renderResults() {
+			ensureShell();
+			var filtered = getFilteredSortedGames();
+			var visible = filtered.slice(0, state.shown);
 
 			var bodyHtml = '';
 			if (state.loading) {
@@ -486,42 +502,62 @@
 				  '</div>'
 				: '';
 
-			var activeFocusEl = document.activeElement;
-			var wasSearchFocused = activeFocusEl && root.contains(activeFocusEl) && activeFocusEl.classList.contains('steamtop-search');
-			var selStart = wasSearchFocused ? activeFocusEl.selectionStart : null;
+			resultsEl.innerHTML = staleHtml + metaHtml + bodyHtml;
+		}
 
-			root.innerHTML =
-				'<div class="steamtop-header">' +
-					tabsHtml +
-					'<div class="steamtop-switchers">' +
-						chartSwitchHtml +
-						regionSwitchHtml +
-					'</div>' +
-				'</div>' +
-				'<div class="steamtop-toolbar">' +
-					'<input type="search" class="steamtop-search" value="' + escHtml(state.search) + '" placeholder="' + escHtml(t('searchPlaceholder')) + '" aria-label="' + escHtml(t('searchPlaceholder')) + '" />' +
-					'<select class="steamtop-select" data-action="deck" aria-label="Steam Deck">' + deckOptions + '</select>' +
-					'<button type="button" class="steamtop-filter-chip ' + (state.gamepadOnly ? 'is-active' : '') + '" data-action="gamepad" aria-pressed="' + (state.gamepadOnly ? 'true' : 'false') + '">' +
-						svgGamepad() + '<span>' + escHtml(t('filterGamepad')) + '</span>' +
-					'</button>' +
-					'<button type="button" class="steamtop-filter-chip ' + (state.russianOnly ? 'is-active' : '') + '" data-action="russian" aria-pressed="' + (state.russianOnly ? 'true' : 'false') + '">' +
-						svgGlobe() + '<span>' + escHtml(t('filterRussian')) + '</span>' +
-					'</button>' +
-					'<select class="steamtop-select" data-action="sort" aria-label="' + escHtml(t('sortLabel')) + '">' + sortOptions + '</select>' +
-				'</div>' +
-				staleHtml +
-				metaHtml +
-				bodyHtml;
+		function render() {
+			ensureShell();
 
-			if (wasSearchFocused) {
-				var searchInput = root.querySelector('.steamtop-search');
-				if (searchInput) {
-					searchInput.focus();
-					if (selStart !== null) {
-						searchInput.setSelectionRange(selStart, selStart);
-					}
-				}
+			var tabsHtml = '';
+			if (state.view === 'all') {
+				tabsHtml =
+					'<div class="steamtop-tabs" role="tablist">' +
+						'<button type="button" role="tab" class="steamtop-tab-btn ' + (state.activeTab === 'top' ? 'is-active' : '') + '" data-action="tab" data-value="top" aria-selected="' + (state.activeTab === 'top' ? 'true' : 'false') + '">' + escHtml(t('tabTop')) + '</button>' +
+						'<button type="button" role="tab" class="steamtop-tab-btn ' + (state.activeTab === 'discounts' ? 'is-active' : '') + '" data-action="tab" data-value="discounts" aria-selected="' + (state.activeTab === 'discounts' ? 'true' : 'false') + '">' + escHtml(t('tabDiscounts')) + '</button>' +
+					'</div>';
 			}
+
+			var chartSwitchHtml = '';
+			if (state.activeTab === 'top') {
+				chartSwitchHtml =
+					'<div class="steamtop-segmented">' +
+						'<button type="button" class="steamtop-seg-btn ' + (state.chart === 'concurrent' ? 'is-active' : '') + '" data-action="chart" data-value="concurrent">' + escHtml(t('chartConcurrent')) + '</button>' +
+						'<button type="button" class="steamtop-seg-btn ' + (state.chart === 'most_played' ? 'is-active' : '') + '" data-action="chart" data-value="most_played">' + escHtml(t('chartMostPlayed')) + '</button>' +
+					'</div>';
+			}
+
+			var regionSwitchHtml =
+				'<div class="steamtop-segmented">' +
+					'<button type="button" class="steamtop-seg-btn ' + (state.region === 'RU' ? 'is-active' : '') + '" data-action="region" data-value="RU">' + escHtml(t('regionRU')) + '</button>' +
+					'<button type="button" class="steamtop-seg-btn ' + (state.region === 'KZ' ? 'is-active' : '') + '" data-action="region" data-value="KZ">' + escHtml(t('regionKZ')) + '</button>' +
+				'</div>';
+
+			headerEl.innerHTML =
+				tabsHtml +
+				'<div class="steamtop-switchers">' +
+					chartSwitchHtml +
+					regionSwitchHtml +
+				'</div>';
+
+			if (searchInputEl && !isComposing && searchInputEl.value !== state.search) {
+				searchInputEl.value = state.search;
+			}
+			if (deckSelectEl) {
+				deckSelectEl.value = state.deckFilter;
+			}
+			if (sortSelectEl) {
+				sortSelectEl.value = state.sort;
+			}
+			if (gamepadBtnEl) {
+				gamepadBtnEl.classList.toggle('is-active', state.gamepadOnly);
+				gamepadBtnEl.setAttribute('aria-pressed', state.gamepadOnly ? 'true' : 'false');
+			}
+			if (russianBtnEl) {
+				russianBtnEl.classList.toggle('is-active', state.russianOnly);
+				russianBtnEl.setAttribute('aria-pressed', state.russianOnly ? 'true' : 'false');
+			}
+
+			renderResults();
 		}
 
 		root.addEventListener('click', function (e) {
@@ -583,11 +619,29 @@
 			}
 		});
 
-		root.addEventListener('input', function (e) {
+		root.addEventListener('compositionstart', function (e) {
 			if (e.target && e.target.classList.contains('steamtop-search')) {
+				isComposing = true;
+			}
+		});
+
+		root.addEventListener('compositionend', function (e) {
+			if (e.target && e.target.classList.contains('steamtop-search')) {
+				isComposing = false;
 				state.search = e.target.value;
 				state.shown = state.perPage;
-				render();
+				renderResults();
+			}
+		});
+
+		root.addEventListener('input', function (e) {
+			if (e.target && e.target.classList.contains('steamtop-search')) {
+				if (isComposing || e.isComposing) {
+					return;
+				}
+				state.search = e.target.value;
+				state.shown = state.perPage;
+				renderResults();
 			}
 		});
 
